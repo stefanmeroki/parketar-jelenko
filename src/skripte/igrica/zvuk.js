@@ -1,7 +1,7 @@
 // Zvuk mašine se pravi u pregledaču, a mačka je pravi snimak (src/zvukovi).
 // Kreće tek kad igrač pokrene igru; izbor uključen/isključen se pamti.
 const KLJUC = 'jelenko-igra-zvuk';
-const SNIMCI = ['mjau-1.mp3', 'mjau-2.mp3'].map((ime) => new URL(`../../zvukovi/${ime}`, import.meta.url));
+const SNIMCI = ['mjau-1.mp3', 'mjau-2.mp3', 'mjau-3.mp3'].map((ime) => new URL(`../../zvukovi/${ime}`, import.meta.url));
 
 export class Zvuk {
   constructor() {
@@ -29,7 +29,8 @@ export class Zvuk {
   /** Pusti snimak mačke; naizmjenično, da Geri ne mjauče svaki put isto. */
   mjau() {
     if (!this.ukljucen || !this.ac || !this.snimci.length) return;
-    const izvor = this.ac.createBufferSource(), jacina = this.ac.createGain();
+    this.mjauk?.stop(); // novo mjaukanje prekida prethodno
+    const izvor = (this.mjauk = this.ac.createBufferSource()), jacina = this.ac.createGain();
     izvor.buffer = this.snimci[this.redni++ % this.snimci.length];
     izvor.playbackRate.value = 0.97 + Math.random() * 0.06;
     jacina.gain.value = 0.9;

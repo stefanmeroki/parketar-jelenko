@@ -216,8 +216,13 @@ export class Igra extends EventTarget {
     return this.svijet.y0 + (Math.floor(i / this.kolona) + 0.5) * CELIJA;
   }
 
+  #pustiMacku(y) {
+    this.macka.pusti(y);
+    this.#javi('mackaDolazi');
+  }
+
   #provjeriMacku(dt) {
-    if (this.macka.trebaDoci(dt)) this.macka.pusti(this.#svjezLak());
+    if (this.macka.trebaDoci(dt)) this.#pustiMacku(this.#svjezLak());
     const dogadjaj = this.macka.korak(dt, this.m);
     if (dogadjaj === 'pobjegla') this.#javi('macka');
     if (dogadjaj !== 'sapa') return;
@@ -253,7 +258,7 @@ export class Igra extends EventTarget {
     this.slojevi.ocisti('staro');
     this.slojevi.staro.classList.remove('sloj--nestaje');
     this.#ocistiMrezu();
-    this.macka.pusti();
+    this.#pustiMacku();
     this.doKafe = 6;
     this.#natpis('Lakiraj! Čuvaj pod od Geri', this.w / 2, this.h * 0.45, 2.4);
     this.stanje = 'lakiranje';

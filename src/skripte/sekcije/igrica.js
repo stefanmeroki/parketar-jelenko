@@ -95,6 +95,7 @@ export function pokreniIgricu() {
     });
     igra.addEventListener('ekser', () => { zvuk.ton(180, 0.2, 'square'); navigator.vibrate?.(60); });
     igra.addEventListener('kafa', () => zvuk.ton(660, 0.18));
+    igra.addEventListener('mackaDolazi', () => zvuk.mjau());
     igra.addEventListener('macka', () => { zvuk.mjau(); navigator.vibrate?.(30); });
     igra.addEventListener('sapa', () => zvuk.ton(300, 0.05));
     igra.addEventListener('kraj', ({ detail }) => {
