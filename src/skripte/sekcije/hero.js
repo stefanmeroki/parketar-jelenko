@@ -11,6 +11,8 @@ export function pokreniHero() {
   const pod = $('.hero__pod');
   const tekst = $('.hero__tekst');
   const oblacic = $('.hero__oblacic');
+  const logo = $('.podnozje .logo-pun');
+  const logoCrtez = logo && new Path2D($('path', logo).getAttribute('d'));
   let s, ctx, glumci, zona, m, sirinaMase, skala, sirinaPoda, visinaPoda;
   const piljevina = new Piljevina();
   let misDo = 0, cilj = null, vrijemeSad = 0, porukaBr = 0, porukaTajmer, maseDo = 0;
@@ -35,6 +37,14 @@ export function pokreniHero() {
     zona = usko
       ? { x0: 30, x1: w - 30, y0: t.bottom - hr.top + 128 * skala, y1: h - 34 }
       : { x0: Math.max(t.right - hr.left + 60, w * 0.54), x1: w - 44, y0: 150 * skala, y1: h - 44 };
+    if (logoCrtez) {
+      s.utisni(logoCrtez, {
+        x: (zona.x0 + zona.x1) / 2,
+        y: (zona.y0 + zona.y1) / 2,
+        velicina: Math.min(zona.x1 - zona.x0, zona.y1 - zona.y0) + sirinaMase * 0.5,
+        sirinaCrteza: logo.viewBox.baseVal.width,
+      });
+    }
     pocetak();
   }
 
@@ -62,7 +72,7 @@ export function pokreniHero() {
     } else if (m.etapa === 'sirovo') {
       m.etapa = 'pauza';
       m.radi = false;
-      m.pauzaDo = vrijemeSad + 5;
+      m.pauzaDo = vrijemeSad + 8;
       maseDo = m.pauzaDo;
       reci('Gotovo. Ne gazite dok se ne osuši!');
     }
@@ -147,11 +157,11 @@ export function pokreniHero() {
   const p = petlja(hero, korak);
 
   function mirnaSlika() {
-    // bez pokreta: pod dopola izbrušen, majstor stoji
-    const t = m.putanja.slice(0, Math.ceil(m.putanja.length / 2));
+    // bez pokreta: pod je izbrušen, logo se vidi cijeli, a majstor stoji sa strane
+    const t = m.putanja;
     for (let i = 1; i < t.length; i++) s.brusi(...t[i - 1], ...t[i], sirinaMase);
-    [m.x, m.y] = [(zona.x0 + zona.x1) / 2, t.at(-1)[1]];
-    m.smjer = 1; m.radi = false;
+    [m.x, m.y] = [zona.x0 + 20 * skala, (zona.y0 + zona.y1) / 2];
+    m.smjer = -1; m.radi = false;
     crtaj(0);
   }
   const osvjeziPokret = () => {

@@ -31,6 +31,20 @@ export class Slojevi {
     }
   }
 
+  /** Utisne znak u drvo ispod starog poda, blijedo; vidi se tek kad se pod izbrusi, a lak ga potamni. */
+  utisni(crtez, { x, y, velicina, sirinaCrteza }) {
+    for (const [ime, boja] of [['sirovo', 'rgb(112 66 28 / 0.34)'], ['lakirano', 'rgb(62 26 6 / 0.46)']]) {
+      const ctx = this.uzorak[ime].getContext('2d');
+      const k = (velicina / sirinaCrteza) * this.gustina;
+      ctx.save();
+      ctx.setTransform(k, 0, 0, k, (x - velicina / 2) * this.gustina, (y - velicina / 2) * this.gustina);
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = boja;
+      ctx.fill(crtez, 'evenodd');
+      ctx.restore();
+    }
+  }
+
   /** Briše traku od (x0,y0) do (x1,y1) kvadratnim otiskom alata, istim koji igra broji kao urađen. */
   #brisi(c, x0, y0, x1, y1, sirina) {
     const ctx = c.getContext('2d');
