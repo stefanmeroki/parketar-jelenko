@@ -137,6 +137,7 @@ export async function build() {
     cp(path.join(SRC, 'skripte'), path.join(DIST, 'skripte'), { recursive: true }),
     cp(path.join(SRC, 'slike'), path.join(DIST, 'slike'), { recursive: true }),
     cp(path.join(SRC, 'fontovi'), path.join(DIST, 'fontovi'), { recursive: true }),
+    cp(path.join(SRC, 'zvukovi'), path.join(DIST, 'zvukovi'), { recursive: true }),
     writeFile(path.join(DIST, 'robots.txt'), sajt.objavljeno ? `User-agent: *\nAllow: /\n\nSitemap: ${sajt.domen}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n'),
     writeFile(path.join(DIST, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${sajt.domen}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`),
   ]);
@@ -144,7 +145,7 @@ export async function build() {
   if (probno.length) console.log(`Još probno (src/podaci/):\n  - ${probno.join('\n  - ')}`);
 }
 
-const TIPOVI = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
+const TIPOVI = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8' };
 
 function serviraj(port) {
   createServer(async (req, res) => {

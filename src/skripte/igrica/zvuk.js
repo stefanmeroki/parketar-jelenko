@@ -1,10 +1,13 @@
-// Zvuk mašine i mačke napravljen u pregledaču, bez audio fajlova.
+// Zvuk mašine se pravi u pregledaču, a mačka je pravi snimak (src/zvukovi).
 // Kreće tek kad igrač pokrene igru; izbor uključen/isključen se pamti.
 const KLJUC = 'jelenko-igra-zvuk';
+const SNIMCI = ['mjau-1.mp3', 'mjau-2.mp3'].map((ime) => new URL(`../../zvukovi/${ime}`, import.meta.url));
 
 export class Zvuk {
   constructor() {
     this.ukljucen = true;
+    this.snimci = [];
+    this.redni = 0;
     try { this.ukljucen = localStorage.getItem(KLJUC) !== 'ne'; } catch { /* privatni prozor */ }
   }
 
@@ -23,37 +26,27 @@ export class Zvuk {
     return this.ukljucen;
   }
 
-  /** Mjaukanje: ton se popne pa spusti, a usta se otvore i zatvore (dva filtera kao glas). */
+  /** Pusti snimak mačke; naizmjenično, da Geri ne mjauče svaki put isto. */
   mjau() {
-    if (!this.ukljucen || !this.ac) return;
-    const ac = this.ac, t = ac.currentTime + 0.01, traje = 0.62;
-    const visina = 0.94 + Math.random() * 0.14;
-    const glas = ac.createOscillator();
-    glas.type = 'sawtooth';
-    glas.frequency.setValueAtTime(520 * visina, t);
-    glas.frequency.linearRampToValueAtTime(860 * visina, t + 0.17);
-    glas.frequency.exponentialRampToValueAtTime(430 * visina, t + traje);
-    const treperi = ac.createOscillator(), dubina = ac.createGain();
-    treperi.frequency.value = 13;
-    dubina.gain.value = 16;
-    treperi.connect(dubina).connect(glas.frequency);
-    const izlaz = ac.createGain();
-    izlaz.gain.setValueAtTime(0.0001, t);
-    izlaz.gain.exponentialRampToValueAtTime(1.1, t + 0.07);
-    izlaz.gain.setValueAtTime(1.1, t + 0.26);
-    izlaz.gain.exponentialRampToValueAtTime(0.0001, t + traje);
-    for (const [od, vrh, doo, jacina, q] of [[620, 1250, 560, 1, 4], [2300, 2700, 1500, 0.55, 7]]) {
-      const f = ac.createBiquadFilter(), g = ac.createGain();
-      f.type = 'bandpass';
-      f.Q.value = q;
-      f.frequency.setValueAtTime(od, t);
-      f.frequency.linearRampToValueAtTime(vrh, t + 0.22);
-      f.frequency.linearRampToValueAtTime(doo, t + traje);
-      g.gain.value = jacina;
-      glas.connect(f).connect(g).connect(izlaz);
-    }
-    izlaz.connect(ac.destination);
-    for (const o of [glas, treperi]) { o.start(t); o.stop(t + traje); }
+    if (!this.ukljucen || !this.ac || !this.snimci.length) return;
+    const izvor = this.ac.createBufferSource(), jacina = this.ac.createGain();
+    izvor.buffer = this.snimci[this.redni++ % this.snimci.length];
+    izvor.playbackRate.value = 0.97 + Math.random() * 0.06;
+    jacina.gain.value = 0.9;
+    izvor.connect(jacina).connect(this.ac.destination);
+    izvor.start();
+  }
+
+  async #ucitajSnimke() {
+    const ucitani = await Promise.all(SNIMCI.map(async (adresa) => {
+      try {
+        const odgovor = await fetch(adresa);
+        if (!odgovor.ok) return null;
+        const podaci = await odgovor.arrayBuffer();
+        return await new Promise((da, ne) => { this.ac.decodeAudioData(podaci, da, ne); });
+      } catch { return null; } // bez snimka igra radi dalje, samo bez mjaukanja
+    }));
+    this.snimci = ucitani.filter(Boolean);
   }
 
   #napravi() {
@@ -79,6 +72,7 @@ export class Zvuk {
     filter.connect(this.motor).connect(ac.destination);
     this.osc.start();
     sum.start();
+    this.#ucitajSnimke();
   }
 
   masina(jacina) {
