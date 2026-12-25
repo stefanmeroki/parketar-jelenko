@@ -5,7 +5,7 @@
 .rad--lezi { grid-column: span 2; }
 .rad--stoji { grid-row: span 2; }
 .rad--kvadrat { grid-column: span 2; grid-row: span 2; }
-.rad a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 3px; background: var(--orah); }
+.rad a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 3px; background: var(--hrast); }
 .rad img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .rad__naslov { position: absolute; left: 0; bottom: 0; max-width: 100%; padding: 0.4rem 0.8rem; background: var(--orah); color: var(--javor); font-weight: 600; font-size: 1rem; line-height: 1.3; }
 @media (hover: hover) {

@@ -7,6 +7,12 @@ export function pokreniGaleriju() {
   const slika = $('.pregled__slika', prozor);
   const naslov = $('.pregled__naslov', prozor);
   const broj = $('.pregled__broj', prozor);
+
+  // Čim je naslovna gotova, slike se učitaju unaprijed, da ne kasne kad se do njih dođe.
+  const ucitaj = () => $$('.rad img').forEach((img) => { img.loading = 'eager'; });
+  if (document.readyState === 'complete') ucitaj();
+  else addEventListener('load', ucitaj, { once: true });
+
   if (!prozor.showModal) return;
   let sad = 0, pocetakX = null;
 
