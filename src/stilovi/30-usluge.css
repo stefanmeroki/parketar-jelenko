@@ -1,0 +1,39 @@
+.usluge { padding-block: var(--prostor); }
+.daske { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin-top: clamp(2rem, 4vw, 3.2rem); padding: 5px; background: var(--orah); border-radius: 4px; }
+/* Svaka je daska: godovi su dvije blage periodične linije pod malim uglom. */
+.daska {
+  --god: rgb(60 30 10 / 0.1);
+  position: relative; min-height: 13rem; padding: 1.6rem 1.7rem 1.7rem;
+  background:
+    repeating-linear-gradient(0.7deg, transparent 0 9px, var(--god) 9px 10px, transparent 10px 23px, var(--god) 23px 25px, transparent 25px 41px),
+    repeating-linear-gradient(-0.5deg, transparent 0 31px, var(--god) 31px 32px, transparent 32px 57px),
+    var(--drvo);
+}
+.daska h3 { font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.4rem); max-width: 16ch; }
+.daska p { max-width: 34rem; margin-top: 0.7rem; }
+/* spojevi su pomjereni iz reda u red, kao u brodskom slogu */
+.daska:nth-child(1) { grid-column: span 7; }
+.daska:nth-child(2) { grid-column: span 5; }
+.daska:nth-child(3) { grid-column: span 4; }
+.daska:nth-child(4) { grid-column: span 8; }
+.daska:nth-child(5) { grid-column: span 6; }
+.daska:nth-child(6) { grid-column: span 6; }
+.daska--hrast { --drvo: #cf9d5f; }
+.daska--med { --drvo: #dfa65c; }
+.daska--orah { --drvo: #5a3820; --god: rgb(20 8 0 / 0.26); color: var(--javor); }
+.daska--jasen { --drvo: #efdcb8; }
+.daska--tresnja { --drvo: #b9713f; --god: rgb(60 20 0 / 0.14); color: #1d0f07; }
+.daska--bukva { --drvo: #e2b98a; }
+
+.daske--cekaju .daska { opacity: 0; }
+.daske--slazu .daska { animation: spusti-dasku 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.12) backwards; }
+.daske--slazu .daska:nth-child(2) { animation-delay: 0.09s; }
+.daske--slazu .daska:nth-child(3) { animation-delay: 0.18s; }
+.daske--slazu .daska:nth-child(4) { animation-delay: 0.27s; }
+.daske--slazu .daska:nth-child(5) { animation-delay: 0.36s; }
+.daske--slazu .daska:nth-child(6) { animation-delay: 0.45s; }
+@keyframes spusti-dasku { from { opacity: 0; transform: translate(28px, -34px) rotate(1.6deg); } }
+
+@media (max-width: 48rem) {
+  .daska:nth-child(n) { grid-column: 1 / -1; min-height: 0; }
+}

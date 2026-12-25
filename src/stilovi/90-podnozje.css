@@ -1,0 +1,17 @@
+.podnozje { --fokus: var(--med); padding-block: 3rem; background: var(--orah); color: var(--javor); }
+.podnozje__red { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.8rem 3rem; line-height: 1.75; }
+.podnozje .logo-pun { width: 9.5rem; height: auto; }
+.podnozje__godina { align-self: end; }
+
+.traka { --fokus: var(--med); position: fixed; inset: auto 0 0; z-index: 15; display: none; grid-template-columns: 1fr 1fr; gap: 0.6rem; padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom)); background: var(--orah); visibility: hidden; transform: translateY(100%); transition: transform 0.25s, visibility 0.25s; }
+.traka--vidljiva { visibility: visible; transform: none; }
+@media (max-width: 40rem) {
+  .traka { display: grid; }
+}
+@media (scripting: none) {
+  .igrica, .postupak__ploca { display: none; }
+  .korak { min-height: 0; padding-block: 1.2rem; }
+}
+@media print {
+  .traka, .igrica, .hero__pod { display: none; }
+}

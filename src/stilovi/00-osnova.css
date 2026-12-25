@@ -1,0 +1,68 @@
+@font-face { font-family: Rokkitt; src: url(fontovi/rokkitt-latin-ext.woff2) format('woff2'); font-weight: 500 900; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
+@font-face { font-family: Rokkitt; src: url(fontovi/rokkitt-latin.woff2) format('woff2'); font-weight: 500 900; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Sofia Sans'; src: url(fontovi/sofia-sans-latin-ext.woff2) format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4; }
+@font-face { font-family: 'Sofia Sans'; src: url(fontovi/sofia-sans-latin.woff2) format('woff2'); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+:root {
+  /* boje su nazvane po drvetu i završnoj obradi */
+  --orah: #2a1a10;
+  --orah-svijetli: #432a18;
+  --hrast: #c08a4b;
+  --med: #e0a458;
+  --sirovo: #e6cfa6;
+  --javor: #f3e4c8;
+  --bor: #1f4a3c;
+  --bor-tamni: #163529;
+  --greska: #8f2413;
+
+  --naslovni: Rokkitt, Rockwell, 'Roboto Slab', serif;
+  --tekst: 'Sofia Sans', 'Segoe UI', system-ui, sans-serif;
+  --h2: clamp(2.5rem, 1.6rem + 3.9vw, 4.6rem);
+  --rub: clamp(1.15rem, 4vw, 3rem);
+  /* lijeva ivica sadržaja, ista za zaglavlje, naslovnu i sekcije */
+  --ivica: max(var(--rub), calc((100vw - 76rem) / 2));
+  --prostor: clamp(4rem, 9vw, 7.5rem);
+  --zaglavlje: 4rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--zaglavlje); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--sirovo); color: var(--orah); font: 400 1.125rem/1.55 var(--tekst); overflow-wrap: break-word; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h2, h3 { font-family: var(--naslovni); text-wrap: balance; }
+h2 { font-size: var(--h2); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; }
+h3 { font-size: 1.65rem; font-weight: 700; line-height: 1.08; letter-spacing: -0.01em; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+img, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--fokus, var(--bor)); outline-offset: 3px; border-radius: 2px; }
+
+.okvir { width: min(100% - 2 * var(--rub), 76rem); margin-inline: auto; }
+.sloj { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sloj--nestaje { opacity: 0; transition: opacity 0.9s; }
+.sloj--vraca { animation: vrati-sloj 1.6s ease-out; }
+@keyframes vrati-sloj { from { opacity: 0; } }
+
+.preskoci { position: absolute; left: 1rem; top: -6rem; z-index: 50; padding: 0.7rem 1rem; background: var(--javor); }
+.preskoci:focus { top: 0.5rem; }
+
+.dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.55rem 1.35rem; border: 2px solid transparent; border-radius: 4px; font-weight: 700; font-size: 1.1rem; line-height: 1.15; text-align: center; text-decoration: none; transition: background-color 0.15s, transform 0.15s; }
+.dugme:active { transform: translateY(2px); }
+.dugme--med { background: var(--med); color: var(--orah); }
+.dugme--med:hover { background: #efb970; }
+.dugme--bor { background: var(--bor); color: var(--javor); }
+.dugme--bor:hover { background: #2a5f4e; }
+.dugme--bor:disabled { opacity: 0.65; cursor: progress; }
+.dugme--obrub { border-color: rgb(243 228 200 / 0.65); color: var(--javor); }
+.dugme--obrub:hover { background: rgb(243 228 200 / 0.14); }
+.dugme--tamni-obrub { border-color: var(--orah); }
+.dugme--tamni-obrub:hover { background: rgb(42 26 16 / 0.08); }
+.tekst-dugme { padding: 0.6rem 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.18em; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

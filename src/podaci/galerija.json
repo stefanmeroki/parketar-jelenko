@@ -1,0 +1,11 @@
+[
+  {"slika": "mozaik-zvijezda", "naslov": "Mozaik zvijezda", "alt": "Zvijezda od svijetlog i tamnog drveta ugrađena u parket", "oblik": "kvadrat", "w": 1280, "h": 1280},
+  {"slika": "lakiran-parket-mozaik-bordura", "naslov": "Lakiran parket sa mozaikom i bordurom", "alt": "Sjajan lakirani parket sa rombom u sredini i svijetlom bordurom uz ivice", "oblik": "stoji", "w": 1280, "h": 1600},
+  {"slika": "parket-mozaik-romb", "naslov": "Romb u dnevnoj sobi", "alt": "Prostrana soba sa parketom i mozaikom u obliku romba", "oblik": "stoji", "w": 1280, "h": 1600},
+  {"slika": "deking-oko-bazena", "naslov": "Deking oko bazena", "alt": "Drvena obloga postavljena oko cijelog bazena", "oblik": "lezi", "w": 1280, "h": 960},
+  {"slika": "slaganje-mozaika", "naslov": "Mozaik u toku rada", "alt": "Romb od drveta tokom slaganja, pored testere i isječenih daščica", "oblik": "stoji", "w": 1280, "h": 1600},
+  {"slika": "bordura-u-dnevnoj-sobi", "naslov": "Bordura oko cijele sobe", "alt": "Svijetli parket sa tamnom bordurom i malim mozaikom u sredini", "oblik": "stoji", "w": 1280, "h": 1600},
+  {"slika": "postavljanje-dekinga", "naslov": "Postavljanje dekinga", "alt": "Napola postavljene daske dekinga na podkonstrukciji pored bazena", "oblik": "lezi", "w": 1280, "h": 960},
+  {"slika": "pod-i-lajsne", "naslov": "Pod i bijele lajsne", "alt": "Smeđi pod sa bijelim lajsnama u okrečenoj sobi", "oblik": "lezi", "w": 1280, "h": 960},
+  {"slika": "deking-terasa", "naslov": "Terasa uz bazen", "alt": "Daske dekinga uz bazen i sive stepenice", "oblik": "lezi", "w": 1280, "h": 960}
+]

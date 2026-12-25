@@ -1,0 +1,8 @@
+[
+  { "naziv": "Postavljanje parketa", "opis": "Klasični slog, riblja kost ili kocka, sa bordurom ili bez nje. Prije ljepila mjerim vlagu i ravninu podloge, jer tu nastaje većina kasnijih problema.", "drvo": "hrast" },
+  { "naziv": "Mozaici i bordure", "opis": "Zvijezda, romb ili okvir oko cijele sobe, složeni od svijetlog i tamnog drveta.", "drvo": "med" },
+  { "naziv": "Lakiranje", "opis": "Mat, polumat ili sjaj, u više slojeva. Pomognem vam da izaberete prema tome koliko se po podu hoda.", "drvo": "orah" },
+  { "naziv": "Hoblovanje i brušenje parketa", "opis": "Skidam stari lak, ogrebotine i fleke do čistog drveta. Parket koji je godinama bio pod tepihom obično izgleda bolje nego što mislite.", "drvo": "jasen" },
+  { "naziv": "Laminat i lajsne", "opis": "Ugradnja laminata, lajsni i prelaza između prostorija. Cijena po dogovoru.", "drvo": "tresnja" },
+  { "naziv": "Deking i terase", "opis": "Drvena obloga za terasu ili oko bazena, sa podkonstrukcijom.", "drvo": "bukva" }
+]

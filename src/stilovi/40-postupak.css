@@ -1,0 +1,20 @@
+.postupak { padding-block: var(--prostor); }
+.postupak h2 { max-width: 14ch; }
+.postupak__red { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+.postupak__ploca { position: sticky; top: calc(var(--zaglavlje) + 2rem); align-self: start; height: min(34rem, calc(100svh - var(--zaglavlje) - 4rem)); margin-top: 3rem; overflow: hidden; border-radius: 4px; background: #24160d; }
+.postupak__ploca canvas { width: 100%; height: 100%; }
+.postupak__ploca figcaption { position: absolute; left: 0; bottom: 0; padding: 0.5rem 0.95rem; background: var(--orah); color: var(--javor); font-size: 1rem; }
+.postupak__stanje { font-weight: 700; }
+.koraci { counter-reset: korak; padding-block: 3rem 12vh; }
+.korak { counter-increment: korak; display: grid; align-content: center; min-height: min(62vh, 30rem); }
+.korak h3 { font-size: clamp(2rem, 1.5rem + 1.6vw, 2.9rem); }
+.korak h3::before { content: counter(korak) '. '; }
+.korak p { max-width: 30rem; margin-top: 0.8rem; font-size: 1.2rem; }
+
+@media (max-width: 56.24rem) {
+  .postupak__red { grid-template-columns: 1fr; gap: 0; }
+  .postupak__ploca { top: var(--zaglavlje); z-index: 2; height: 38svh; margin: 1.6rem calc(-1 * var(--rub)) 0; border-radius: 0; box-shadow: 0 10px 18px -8px rgb(42 26 16 / 0.45); }
+  .koraci { padding-block: 1rem 4vh; }
+  .korak { min-height: 46svh; }
+  .korak p { font-size: 1.125rem; }
+}

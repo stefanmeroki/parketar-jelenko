@@ -1,0 +1,36 @@
+.kontakt { padding-block: var(--prostor); background: var(--hrast); background: linear-gradient(160deg, #cf934c, #dda55c 45%, #c98a45); }
+.kontakt__red { display: grid; grid-template-columns: 1fr 1.15fr; align-items: start; gap: 3rem clamp(2rem, 5vw, 5rem); }
+.kontakt__podaci > p { max-width: 27rem; margin-top: 1.2rem; font-size: 1.18rem; }
+.kontakt__telefon { display: block; width: fit-content; margin-top: 1.6rem; font: 800 clamp(2.7rem, 1.7rem + 3.6vw, 4.3rem)/1 var(--naslovni); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.kontakt__telefon:hover { text-decoration: underline; }
+.kontakt__email { display: inline-block; padding: 0.6rem 0; font-size: 1.25rem; font-weight: 600; }
+.kontakt__mjesto.kontakt__mjesto { margin-top: 0.8rem; }
+.mreze { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 1.4rem; }
+.mreze a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 700; }
+.mreze svg { width: 1.6rem; fill: currentColor; }
+
+.upit { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.2rem; padding: clamp(1.3rem, 3vw, 2.2rem); background: var(--javor); border-radius: 4px; }
+.polje { min-width: 0; }
+.polje--siroko { grid-column: 1 / -1; }
+.polje label { display: block; margin-bottom: 0.3rem; font-weight: 700; }
+.polje label span { font-weight: 400; }
+.polje input, .polje select, .polje textarea { width: 100%; min-height: 3rem; padding: 0.6rem 0.8rem; border: 2px solid #97724a; border-radius: 4px; background: #fffaf0; }
+.polje textarea { display: block; min-height: 7rem; resize: vertical; }
+.polje ::placeholder { color: #75593a; opacity: 1; }
+.polje [aria-invalid='true'] { border-color: var(--greska); }
+.polje__greska { font-size: 1rem; font-weight: 600; line-height: 1.3; color: var(--greska); }
+.polje__greska:not(:empty) { margin-top: 0.35rem; }
+.upit__dno { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.2rem; }
+.upit__status { flex: 1 1 16rem; line-height: 1.35; }
+.upit__status--greska { color: var(--greska); font-weight: 600; }
+.upit__status--uspjeh { color: var(--bor); font-weight: 700; }
+.upit__status--proba { padding: 0.7rem 0.9rem; border: 2px dashed var(--orah); border-radius: 4px; }
+.zamka { position: absolute; left: -999rem; }
+
+@media (max-width: 56rem) {
+  .kontakt__red { grid-template-columns: 1fr; }
+}
+@media (max-width: 34rem) {
+  .upit { grid-template-columns: 1fr; margin-inline: calc(-1 * var(--rub) + 0.6rem); }
+  .upit .dugme { width: 100%; }
+}

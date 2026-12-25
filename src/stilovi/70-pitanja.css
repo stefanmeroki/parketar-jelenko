@@ -1,0 +1,16 @@
+.pitanja { padding-block: var(--prostor); background: var(--javor); }
+.pitanja__red { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem clamp(2rem, 6vw, 6rem); }
+.pitanja h2 { max-width: 9ch; }
+.pitanje { border-bottom: 2px solid var(--hrast); }
+.pitanje:first-child { border-top: 2px solid var(--hrast); }
+.pitanje summary { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 0; cursor: pointer; list-style: none; }
+.pitanje summary::-webkit-details-marker { display: none; }
+.pitanje summary::after { content: ''; flex: none; width: 0.7rem; height: 0.7rem; margin: 0 0.35rem 0.3rem auto; border: solid var(--bor); border-width: 0 3px 3px 0; transform: rotate(45deg); transition: transform 0.2s; }
+.pitanje[open] summary::after { transform: translateY(0.35rem) rotate(225deg); }
+.pitanje h3 { font-size: 1.5rem; }
+.pitanje p { max-width: 38rem; padding-bottom: 1.4rem; }
+
+@media (max-width: 56rem) {
+  .pitanja__red { grid-template-columns: 1fr; }
+  .pitanja h2 { max-width: 14ch; }
+}

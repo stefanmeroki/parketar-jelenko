@@ -1,0 +1,24 @@
+<section class="galerija" id="galerija" aria-labelledby="galerija-naslov">
+  <div class="okvir">
+    <div class="galerija__glava">
+      <h2 id="galerija-naslov">Moji radovi</h2>
+      <p>Još slika i snimaka: <a href="{{instagram}}" target="_blank" rel="noopener">Instagram</a>, <a href="{{facebook}}" target="_blank" rel="noopener">Facebook</a> i <a href="{{tiktok}}" target="_blank" rel="noopener">TikTok</a>.</p>
+    </div>
+    <ul class="radovi">{{galerija}}
+    </ul>
+  </div>
+  <dialog class="pregled" aria-label="Uvećana slika">
+    <figure>
+      <img class="pregled__slika" alt="">
+      <figcaption>
+        <span class="pregled__naslov"></span>
+      </figcaption>
+    </figure>
+    <div class="pregled__dugmad">
+      <button class="pregled__prije" type="button">Prethodna</button>
+      <span class="pregled__broj" aria-live="polite"></span>
+      <button class="pregled__dalje" type="button" autofocus>Sljedeća</button>
+      <button class="pregled__zatvori" type="button">Zatvori</button>
+    </div>
+  </dialog>
+</section>

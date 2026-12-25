@@ -1,0 +1,17 @@
+.hero { --fokus: var(--med); position: relative; isolation: isolate; display: flex; align-items: center; min-height: min(calc(100svh - var(--zaglavlje)), 54rem); overflow: hidden; background: #24160d; color: var(--javor); }
+.hero__pod { position: absolute; inset: 0; z-index: -1; }
+.hero__pod .sloj--staro { filter: none; }
+.hero__tekst { width: min(52%, 41rem); margin-left: var(--ivica); padding-block: 3rem; }
+.hero__ko { display: block; margin-bottom: 1.1rem; font: 600 clamp(1.1rem, 1rem + 0.5vw, 1.35rem)/1.25 var(--tekst); color: var(--med); }
+.hero__parola { display: block; font: 800 clamp(3.4rem, 1.5rem + 6vw, 7rem)/0.86 var(--naslovni); letter-spacing: -0.03em; text-wrap: balance; }
+.hero__uvod { max-width: 31rem; margin-top: 1.6rem; font-size: clamp(1.13rem, 1.05rem + 0.35vw, 1.3rem); line-height: 1.45; }
+.hero__dugmad { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+.hero h1, .hero__uvod { text-shadow: 0 1px 14px rgb(20 10 4 / 0.75); }
+.hero__oblacic { position: absolute; left: 0; top: 0; z-index: 2; max-width: 15rem; padding: 0.55rem 0.9rem; border-radius: 12px; background: var(--javor); color: var(--orah); font-weight: 600; line-height: 1.25; text-align: center; pointer-events: none; }
+.hero__oblacic::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: inherit; transform: rotate(45deg); }
+
+@media (max-width: 56.24rem) {
+  .hero { align-items: flex-start; min-height: 0; padding-bottom: 22rem; }
+  .hero__tekst { width: 100%; margin-left: 0; padding: 2.2rem var(--rub) 0; }
+  .hero__parola { font-size: clamp(3.3rem, 16.5vw, 6rem); }
+}

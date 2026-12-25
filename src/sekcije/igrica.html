@@ -1,0 +1,30 @@
+<section class="igrica" id="igrica" aria-labelledby="igrica-naslov">
+  <div class="okvir">
+    <div class="igrica__glava">
+      <h2 id="igrica-naslov">Probajte sami</h2>
+      <p>Jedna soba, 70 sekundi i mačka Geri.</p>
+    </div>
+    <div class="tabla">
+      <p class="tabla__etapa" data-etapa aria-live="polite">Brušenje</p>
+      <div class="mjerac" aria-hidden="true"></div>
+      <p class="tabla__procenat"><span data-procenat>0</span>%</p>
+      <p class="tabla__vrijeme"><span data-vrijeme>70</span> s</p>
+    </div>
+    <div class="teren" tabindex="-1" role="group" aria-label="Igra Izbrusi pod. Strelice pomjeraju majstora, Escape prekida igru.">
+      <div class="teren__pod" aria-hidden="true"></div>
+      <div class="teren__poruka">
+        <h3 class="teren__naslov" aria-live="polite">Izbrusi pod</h3>
+        <p class="teren__opis">Izbrusite ostatak sobe pa je lakirajte. Geri jedva čeka da prošeta po svježem laku: priđite joj i pobjeći će. Vucite prstom ili mišem, ili koristite strelice.</p>
+        <p class="teren__dugmad">
+          <button class="dugme dugme--bor teren__dugme" type="button">Pokreni brusilicu</button>
+          <a class="dugme dugme--tamni-obrub teren__ponuda" href="#kontakt" hidden>Pošalji upit za svoj pod</a>
+        </p>
+      </div>
+    </div>
+    <div class="igrica__dno">
+      <p>Rekord: <span data-rekord>još ga nema</span></p>
+      <button class="tekst-dugme igrica__zvuk" type="button" aria-pressed="false">Zvuk: isključen</button>
+      <button class="tekst-dugme igrica__prekini" type="button" hidden>Prekini igru</button>
+    </div>
+  </div>
+</section>

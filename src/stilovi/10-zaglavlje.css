@@ -1,0 +1,25 @@
+.zaglavlje { --fokus: var(--med); position: sticky; top: 0; z-index: 20; background: var(--orah); color: var(--javor); }
+.zaglavlje__red { display: flex; align-items: center; gap: 1.5rem; height: var(--zaglavlje); padding-inline: var(--ivica); }
+.znak { display: grid; grid-template-columns: auto auto; column-gap: 0.7rem; align-items: center; text-decoration: none; line-height: 1.1; margin-right: auto; }
+.znak .logo-jelen { width: auto; height: 3.1rem; grid-row: span 2; }
+.znak__ime { font-weight: 700; font-size: 1.16rem; line-height: 1; letter-spacing: 0.17em; align-self: end; white-space: nowrap; }
+.znak__zanat { font-size: 0.9rem; color: var(--sirovo); align-self: start; }
+.meni { display: flex; gap: 0.35rem; }
+.meni a { padding: 0.6rem 0.7rem; text-decoration: none; font-weight: 600; font-size: 1.04rem; }
+.meni a:hover, .meni a[aria-current] { color: var(--med); }
+.zaglavlje__meni { display: none; }
+.zaglavlje__poziv { min-height: 2.6rem; padding-block: 0.35rem; white-space: nowrap; }
+
+@media (max-width: 62rem) {
+  .zaglavlje__red { gap: 0.75rem; }
+  .zaglavlje__meni { display: block; order: 3; min-height: 2.75rem; padding: 0 0.95rem; border: 2px solid rgb(243 228 200 / 0.5); border-radius: 4px; background: none; font-weight: 700; }
+  .meni { position: absolute; inset: 100% 0 auto; display: none; flex-direction: column; gap: 0; padding: 0.4rem var(--rub) 1.2rem; background: var(--orah); box-shadow: 0 20px 30px rgb(20 10 4 / 0.35); }
+  .meni--otvoren { display: flex; }
+  .meni a { padding: 0.75rem 0; font: 700 1.6rem/1.1 var(--naslovni); }
+}
+@media (max-width: 40rem) {
+  .zaglavlje__poziv { display: none; }
+}
+@media (scripting: none) {
+  .zaglavlje__meni { display: none; }
+}

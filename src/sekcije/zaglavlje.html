@@ -1,0 +1,19 @@
+<header class="zaglavlje">
+  <div class="zaglavlje__red">
+    <a class="znak" href="#sadrzaj">
+      {{> logo-jelen}}
+      <span class="znak__ime">PARKETAR</span>
+      <span class="znak__zanat">z.r. „Jelenko“, {{grad}}</span>
+    </a>
+    <button class="zaglavlje__meni" type="button" aria-expanded="false" aria-controls="meni">Meni</button>
+    <nav class="meni" id="meni" aria-label="Glavni meni">
+      <a href="#usluge">Usluge</a>
+      <a href="#galerija">Radovi</a>
+      <a href="#postupak">Kako radim</a>
+      <a href="#igrica">Igrica</a>
+      <a href="#pitanja">Pitanja</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="dugme dugme--med zaglavlje__poziv" href="tel:{{telefonLink}}">{{telefon}}</a>
+  </div>
+</header>

@@ -1,0 +1,27 @@
+.galerija { padding-block: var(--prostor); background: var(--javor); }
+.galerija__glava { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.8rem 2rem; }
+/* ležeće i uspravne slike naizmjenično, kao daščice u ribljoj kosti */
+.radovi { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(11rem, 21vw, 17.5rem); grid-auto-flow: dense; gap: 8px; margin-top: clamp(2rem, 4vw, 3.2rem); }
+.rad--lezi { grid-column: span 2; }
+.rad--stoji { grid-row: span 2; }
+.rad--kvadrat { grid-column: span 2; grid-row: span 2; }
+.rad a { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 3px; background: var(--orah); }
+.rad img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rad__naslov { position: absolute; left: 0; bottom: 0; max-width: 100%; padding: 0.4rem 0.8rem; background: var(--orah); color: var(--javor); font-weight: 600; font-size: 1rem; line-height: 1.3; }
+@media (hover: hover) {
+  .rad a:hover img { transform: scale(1.05); }
+}
+
+.pregled { --fokus: var(--med); width: min(96vw, 80rem); max-width: none; max-height: 96dvh; padding: 0; border: 0; border-radius: 4px; background: var(--orah); color: var(--javor); }
+.pregled::backdrop { background: rgb(20 10 4 / 0.86); }
+.pregled__slika { width: 100%; height: auto; max-height: calc(96dvh - 9rem); object-fit: contain; background: #150c07; }
+.pregled figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1.5rem; padding: 0.7rem 1.1rem 0; }
+.pregled__naslov { font: 700 1.35rem/1.2 var(--naslovni); }
+.pregled__dugmad { display: flex; align-items: center; gap: 0.4rem 1.2rem; padding: 0.3rem 1.1rem 0.7rem; font-variant-numeric: tabular-nums; }
+.pregled__dugmad button { min-height: 2.75rem; padding: 0; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+.pregled__zatvori { margin-left: auto; }
+
+@media (max-width: 48rem) {
+  .radovi { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 44vw; gap: 6px; }
+  .rad__naslov { font-size: 0.95rem; padding: 0.35rem 0.6rem; }
+}
