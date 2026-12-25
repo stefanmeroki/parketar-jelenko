@@ -6,6 +6,8 @@
 .hero__parola { display: block; font: 800 clamp(3.4rem, 1.5rem + 6vw, 7rem)/0.86 var(--naslovni); letter-spacing: -0.03em; text-wrap: balance; }
 .hero__uvod { max-width: 31rem; margin-top: 1.6rem; font-size: clamp(1.13rem, 1.05rem + 0.35vw, 1.3rem); line-height: 1.45; }
 .hero__dugmad { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+.poruke { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin-top: 0.7rem; }
+.poruke__link { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 600; }
 .hero h1, .hero__uvod { text-shadow: 0 1px 14px rgb(20 10 4 / 0.75); }
 .hero__oblacic { position: absolute; left: 0; top: 0; z-index: 2; max-width: 15rem; padding: 0.55rem 0.9rem; border-radius: 12px; background: var(--javor); color: var(--orah); font-weight: 600; line-height: 1.25; text-align: center; pointer-events: none; }
 .hero__oblacic::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: inherit; transform: rotate(45deg); }

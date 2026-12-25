@@ -23,8 +23,14 @@
     </div>
     <div class="igrica__dno">
       <p>Rekord: <span data-rekord>još ga nema</span></p>
-      <button class="tekst-dugme igrica__zvuk" type="button" aria-pressed="false">Zvuk: isključen</button>
-      <button class="tekst-dugme igrica__prekini" type="button" hidden>Prekini igru</button>
+      <button class="dugme dugme--obrub igrica__zvuk" type="button">
+        <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9v6h4l5 4.5V4.5L7 9H3z"/><path class="igrica__talasi" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 9a4 4 0 0 1 0 6M18 6.2a8 8 0 0 1 0 11.6"/><path class="igrica__precrtano" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m16 9.5 5 5m0-5-5 5"/></svg>
+        <span>Zvuk uključen</span>
+      </button>
+      <button class="dugme dugme--obrub igrica__prekini" type="button" hidden>
+        <svg class="ikona" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2" fill="currentColor"/></svg>
+        <span>Prekini igru</span>
+      </button>
     </div>
   </div>
 </section>

@@ -1,14 +1,59 @@
-// Zvuk mašine napravljen u pregledaču, bez audio fajlova. Isključen dok ga igrač ne uključi.
+// Zvuk mašine i mačke napravljen u pregledaču, bez audio fajlova.
+// Kreće tek kad igrač pokrene igru; izbor uključen/isključen se pamti.
+const KLJUC = 'jelenko-igra-zvuk';
+
 export class Zvuk {
   constructor() {
-    this.ukljucen = false;
+    this.ukljucen = true;
+    try { this.ukljucen = localStorage.getItem(KLJUC) !== 'ne'; } catch { /* privatni prozor */ }
+  }
+
+  /** Poziva se iz klika, jer pregledač samo tada dozvoljava zvuk. */
+  pripremi() {
+    if (!this.ukljucen) return;
+    if (!this.ac) this.#napravi();
+    this.ac?.resume();
   }
 
   prebaci() {
     this.ukljucen = !this.ukljucen;
-    if (this.ukljucen && !this.ac) this.#napravi();
-    if (this.ac) this.ac[this.ukljucen ? 'resume' : 'suspend']();
+    try { localStorage.setItem(KLJUC, this.ukljucen ? 'da' : 'ne'); } catch { /* privatni prozor */ }
+    if (this.ukljucen) this.pripremi();
+    else this.ac?.suspend();
     return this.ukljucen;
+  }
+
+  /** Mjaukanje: ton se popne pa spusti, a usta se otvore i zatvore (dva filtera kao glas). */
+  mjau() {
+    if (!this.ukljucen || !this.ac) return;
+    const ac = this.ac, t = ac.currentTime + 0.01, traje = 0.62;
+    const visina = 0.94 + Math.random() * 0.14;
+    const glas = ac.createOscillator();
+    glas.type = 'sawtooth';
+    glas.frequency.setValueAtTime(520 * visina, t);
+    glas.frequency.linearRampToValueAtTime(860 * visina, t + 0.17);
+    glas.frequency.exponentialRampToValueAtTime(430 * visina, t + traje);
+    const treperi = ac.createOscillator(), dubina = ac.createGain();
+    treperi.frequency.value = 13;
+    dubina.gain.value = 16;
+    treperi.connect(dubina).connect(glas.frequency);
+    const izlaz = ac.createGain();
+    izlaz.gain.setValueAtTime(0.0001, t);
+    izlaz.gain.exponentialRampToValueAtTime(1.1, t + 0.07);
+    izlaz.gain.setValueAtTime(1.1, t + 0.26);
+    izlaz.gain.exponentialRampToValueAtTime(0.0001, t + traje);
+    for (const [od, vrh, doo, jacina, q] of [[620, 1250, 560, 1, 4], [2300, 2700, 1500, 0.55, 7]]) {
+      const f = ac.createBiquadFilter(), g = ac.createGain();
+      f.type = 'bandpass';
+      f.Q.value = q;
+      f.frequency.setValueAtTime(od, t);
+      f.frequency.linearRampToValueAtTime(vrh, t + 0.22);
+      f.frequency.linearRampToValueAtTime(doo, t + traje);
+      g.gain.value = jacina;
+      glas.connect(f).connect(g).connect(izlaz);
+    }
+    izlaz.connect(ac.destination);
+    for (const o of [glas, treperi]) { o.start(t); o.stop(t + traje); }
   }
 
   #napravi() {

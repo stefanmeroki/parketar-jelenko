@@ -9,5 +9,7 @@
 </footer>
 <div class="traka">
   <a class="dugme dugme--med" href="tel:{{telefonLink}}">Pozovi</a>
-  <a class="dugme dugme--obrub" href="#kontakt">Pošalji upit</a>
+  <a class="dugme dugme--obrub traka__ikona" href="viber://chat?number=%2B{{telefonCifre}}" aria-label="Viber">{{> ikona-viber}}</a>
+  <a class="dugme dugme--obrub traka__ikona" href="https://wa.me/{{telefonCifre}}?text=Dobar%20dan%2C%20zanima%20me%20rad%20na%20podu." target="_blank" rel="noopener" aria-label="WhatsApp">{{> ikona-whatsapp}}</a>
+  <a class="dugme dugme--obrub" href="#kontakt">Upit</a>
 </div>

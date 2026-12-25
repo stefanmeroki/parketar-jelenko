@@ -21,7 +21,9 @@
 .teren__naslov { font-size: clamp(2.1rem, 1.6rem + 1.8vw, 3rem); font-weight: 800; }
 .teren__opis { margin-top: 0.6rem; line-height: 1.45; }
 .teren__dugmad { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
-.igrica__dno { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.8rem; margin-top: 0.7rem; }
+.igrica__dno { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.8rem; }
+.igrica__talasi, .igrica__zvuk--bez .igrica__precrtano { display: inline; }
+.igrica__precrtano, .igrica__zvuk--bez .igrica__talasi { display: none; }
 .igrica__dno p { margin-right: auto; }
 
 @media (max-width: 40rem) {
@@ -29,7 +31,10 @@
   .teren { aspect-ratio: 600 / 780; margin-inline: calc(-1 * var(--rub) + 0.6rem); }
   .tabla { grid-template-columns: 1fr auto auto; gap: 0.5rem 1rem; margin-inline: calc(-1 * var(--rub) + 0.6rem); }
   .mjerac { grid-column: 1 / -1; grid-row: 2; }
-  .igrica__dno p { flex-basis: 100%; }
+  /* na telefonu su dugmad odmah ispod sobe, široka i pod palcem */
+  .igrica__dno { flex-wrap: wrap; margin-inline: calc(-1 * var(--rub) + 0.6rem); }
+  .igrica__dno .dugme { flex: 1 1 0; min-height: 3.4rem; padding-inline: 0.5rem; font-size: 1.05rem; white-space: nowrap; }
+  .igrica__dno p { order: 1; flex-basis: 100%; text-align: center; }
   .teren__opis { font-size: 1.05rem; line-height: 1.35; }
   .teren__dugmad { gap: 0.5rem; }
 }

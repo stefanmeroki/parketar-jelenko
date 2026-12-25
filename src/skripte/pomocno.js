@@ -12,7 +12,8 @@ export const manjePokreta = matchMedia('(prefers-reduced-motion: reduce)');
 export function petlja(element, korak) {
   let id = 0, proslo = 0, vrijeme = 0, vidljivo = false, ukljuceno = false;
   const okvir = (sad) => {
-    const dt = Math.min(0.05, (sad - proslo) / 1000 || 0);
+    // prvi kadar može nositi vrijeme starije od početka, pa razlika ne smije ispod nule
+    const dt = izmedju((sad - proslo) / 1000, 0, 0.05);
     proslo = sad;
     vrijeme += dt;
     korak(dt, vrijeme);

@@ -13,10 +13,10 @@ https://stefanmeroki.github.io/parketar-jelenko/ (GitHub Pages). Svaki push na `
 
 Sve je u `src/podaci/sajt.json`:
 
-1. `domen`, `instagram`, `tiktok`: upisati prave. Telefon i email su sa Jelenkove Facebook stranice.
+1. `domen`: upisati pravi. Viber i WhatsApp linkovi se prave sami iz `telefonLink`.
 2. `formaEndpoint`: adresa servisa koji upit prosljeđuje na email, npr. Formspree (`https://formspree.io/f/...`). Dok je prazno, forma ne šalje ništa i to jasno napiše.
 3. Slike radova su sa Facebook stranice. Nova slika ide u `src/slike/galerija/` u dvije veličine, `ime.webp` (1280 px) i `ime-640.webp`, a naslov u `src/podaci/galerija.json`.
-4. Provjeriti sa Jelenkom tekstove: `usluge.json`, `pitanja.json`, korake u `sekcije/postupak.html` i mjesta u `okolina`.
+4. Provjeriti sa Jelenkom tekstove: `usluge.json`, `pitanja.json`, korake u `sekcije/postupak.html`.
 5. `objavljeno`: staviti `true`. Do tada je sajt sakriven od Googlea (`noindex`), a build odbija objavu dok ima probnih podataka.
 
 Poslije objave: otvoriti Google Business Profile za Bijeljinu i u Google Search Console prijaviti `sitemap.xml`.

@@ -34,6 +34,11 @@ export function pokreniIgricu() {
     rekordEl.textContent = r ? `${r} s u rezervi` : 'još ga nema';
   };
 
+  const upisiZvuk = () => {
+    $('span', zvukDugme).textContent = zvuk.ukljucen ? 'Zvuk uključen' : 'Zvuk isključen';
+    zvukDugme.classList.toggle('igrica__zvuk--bez', !zvuk.ukljucen);
+  };
+
   const uToku = () => igra.stanje === 'brusenje' || igra.stanje === 'lakiranje';
 
   function postavi() {
@@ -84,12 +89,13 @@ export function pokreniIgricu() {
       mjerac.classList.toggle('mjerac--lak', detail.etapa === 'lakiranje');
       if (detail.etapa === 'prelaz') {
         upisiTablu();
+        zvuk.masina(0);
         zvuk.ton(520, 0.15); setTimeout(() => zvuk.ton(780, 0.25), 140);
       }
     });
     igra.addEventListener('ekser', () => { zvuk.ton(180, 0.2, 'square'); navigator.vibrate?.(60); });
     igra.addEventListener('kafa', () => zvuk.ton(660, 0.18));
-    igra.addEventListener('macka', () => zvuk.ton(900, 0.22, 'sawtooth'));
+    igra.addEventListener('macka', () => { zvuk.mjau(); navigator.vibrate?.(30); });
     igra.addEventListener('sapa', () => zvuk.ton(300, 0.05));
     igra.addEventListener('kraj', ({ detail }) => {
       upisiTablu();
@@ -116,6 +122,7 @@ export function pokreniIgricu() {
   }
 
   dugme.addEventListener('click', () => {
+    zvuk.pripremi();
     postavi();
     igra.kreni();
     igraj();
@@ -134,9 +141,8 @@ export function pokreniIgricu() {
   const uputstvo = opis.textContent;
 
   zvukDugme.addEventListener('click', () => {
-    const radi = zvuk.prebaci();
-    zvukDugme.setAttribute('aria-pressed', String(radi));
-    zvukDugme.textContent = radi ? 'Zvuk: uključen' : 'Zvuk: isključen';
+    zvuk.prebaci();
+    upisiZvuk();
   });
 
   // Prst ili miš: majstor ide ka tački. Kod prsta je tačka malo iznad, da ga ruka ne zakloni.
@@ -179,6 +185,7 @@ export function pokreniIgricu() {
   });
 
   upisiRekord();
+  upisiZvuk();
   vrijemeEl.textContent = String(VRIJEME);
   dugme.disabled = true;
   new IntersectionObserver(([e], posmatrac) => {

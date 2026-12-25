@@ -15,11 +15,12 @@ const DIST = path.join(KORIJEN, 'dist');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const json = async (ime) => JSON.parse(await readFile(path.join(SRC, 'podaci', `${ime}.json`), 'utf8'));
 
-function htmlUsluge(usluge) {
+function htmlUsluge(usluge, { telefon, telefonLink }) {
   return usluge.map((u) => `
       <li class="daska daska--${u.drvo}">
         <h3>${esc(u.naziv)}</h3>
-        <p>${esc(u.opis)}</p>
+        <p>${esc(u.opis)}</p>${u.poziv ? `
+        <a class="dugme dugme--med" href="tel:${esc(telefonLink)}">Pozovi ${esc(telefon)}</a>` : ''}
       </li>`).join('');
 }
 
@@ -56,7 +57,7 @@ function strukturiraniPodaci(sajt, usluge, pitanja) {
       telephone: sajt.telefonLink,
       email: sajt.email,
       address: { '@type': 'PostalAddress', addressLocality: sajt.grad, postalCode: sajt.postanskiBroj, addressRegion: 'Republika Srpska', addressCountry: 'BA' },
-      areaServed: [sajt.grad, ...sajt.okolina].map((name) => ({ '@type': 'City', name })),
+      areaServed: { '@type': 'City', name: sajt.grad },
       sameAs: mreze,
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -103,11 +104,12 @@ export async function build() {
   const verzija = createHash('sha1').update(css).digest('hex').slice(0, 8);
   const vrijednosti = {
     ...Object.fromEntries(Object.entries(sajt).filter(([, v]) => typeof v === 'string').map(([k, v]) => [k, esc(v)])),
-    okolina: esc(sajt.okolina.join(', ')),
+    // za Viber i WhatsApp: međunarodni broj bez plusa, npr. 38765...
+    telefonCifre: sajt.telefonLink.replace(/\D/g, ''),
     robots: sajt.objavljeno ? 'index, follow, max-image-preview:large' : 'noindex, nofollow',
     godina: String(new Date().getFullYear()),
     verzija,
-    usluge: htmlUsluge(usluge),
+    usluge: htmlUsluge(usluge, sajt),
     uslugeOpcije: usluge.map((u) => `<option>${esc(u.naziv)}</option>`).join(''),
     galerija: htmlGalerija(galerija),
     pitanja: htmlPitanja(pitanja),

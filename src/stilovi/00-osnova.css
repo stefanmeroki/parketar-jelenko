@@ -49,7 +49,7 @@ button { cursor: pointer; }
 .preskoci { position: absolute; left: 1rem; top: -6rem; z-index: 50; padding: 0.7rem 1rem; background: var(--javor); }
 .preskoci:focus { top: 0.5rem; }
 
-.dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.55rem 1.35rem; border: 2px solid transparent; border-radius: 4px; font-weight: 700; font-size: 1.1rem; line-height: 1.15; text-align: center; text-decoration: none; transition: background-color 0.15s, transform 0.15s; }
+.dugme { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.55rem 1.35rem; border: 2px solid transparent; border-radius: 4px; background: none; font-weight: 700; font-size: 1.1rem; line-height: 1.15; text-align: center; text-decoration: none; transition: background-color 0.15s, transform 0.15s; }
 .dugme:active { transform: translateY(2px); }
 .dugme--med { background: var(--med); color: var(--orah); }
 .dugme--med:hover { background: #efb970; }
@@ -60,7 +60,12 @@ button { cursor: pointer; }
 .dugme--obrub:hover { background: rgb(243 228 200 / 0.14); }
 .dugme--tamni-obrub { border-color: var(--orah); }
 .dugme--tamni-obrub:hover { background: rgb(42 26 16 / 0.08); }
-.tekst-dugme { padding: 0.6rem 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.18em; }
+.dugme--svijetlo { background: var(--javor); color: var(--orah); }
+.dugme--svijetlo:hover { background: #fff6e2; }
+.dugme { gap: 0.55rem; }
+.ikona { flex: none; width: 1.4rem; height: 1.4rem; }
+.dugme--svijetlo .ikona--viber { color: #5b4bb5; }
+.dugme--svijetlo .ikona--whatsapp { color: #0f7a3d; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
