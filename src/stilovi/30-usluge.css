@@ -16,13 +16,14 @@
 .daska:nth-child(2) { grid-column: span 5; }
 .daska:nth-child(3) { grid-column: span 4; }
 .daska:nth-child(4) { grid-column: span 8; }
-.daska:nth-child(5) { grid-column: span 6; }
-.daska:nth-child(6) { grid-column: span 6; }
-.daska:nth-child(7) { grid-column: span 8; }
-.daska:nth-child(8) { grid-column: span 4; }
-.daska:nth-child(9) { grid-column: span 12; min-height: 0; }
+.daska:nth-child(5) { grid-column: span 5; }
+.daska:nth-child(6) { grid-column: span 4; }
+.daska:nth-child(7) { grid-column: span 3; }
+.daska:nth-child(8) { grid-column: span 8; }
+.daska:nth-child(9) { grid-column: span 4; }
+.daska:nth-child(10) { grid-column: span 12; min-height: 0; }
 .daska .dugme { margin-top: 1.1rem; }
-.daska:nth-child(9) h3 { max-width: none; }
+.daska:nth-child(10) h3 { max-width: none; }
 .daska--hrast { --drvo: #cf9d5f; }
 .daska--med { --drvo: #dfa65c; }
 .daska--orah { --drvo: #5a3820; --god: rgb(20 8 0 / 0.26); color: var(--javor); }
