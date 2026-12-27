@@ -4,7 +4,7 @@ import { Slojevi } from '../crtanje/slojevi.js';
 import { crtajMajstora } from '../crtanje/majstor.js';
 import { Piljevina } from '../crtanje/piljevina.js';
 
-const REDOVA = 2; // u dva prolaza se vidi cijeli logo
+const REDOVA = 3; // u tri prolaza se vidi cijeli logo
 const SIRENJE = 0.75; // traka se širi malo sporije nego što alat ide, pa ostaje iza njega
 
 const PORUKE = ['Dobar dan!', 'Samo da završim ovaj red.', 'Pazite, ekser!', 'Ispod je zdrav hrast.', 'Kafa može, hvala.'];
@@ -39,11 +39,11 @@ export function pokreniHero() {
 
     const hr = hero.getBoundingClientRect(), t = tekst.getBoundingClientRect();
     zona = usko()
-      ? { x0: 30, x1: w - 30, y0: t.bottom - hr.top + 44, y1: h - 34 }
+      ? { x0: 30, x1: w - 30, y0: t.bottom - hr.top + 76, y1: h - 34 }
       : { x0: Math.max(t.right - hr.left + 60, w * 0.54), x1: w - 44, y0: 80, y1: h - 44 };
     const rub = sirinaMase / 2;
     okvir = [zona.x0 - rub, zona.y0 - rub, zona.x1 + rub, zona.y1 + rub];
-    traka = ((okvir[3] - okvir[1]) / REDOVA / 2) * 1.15;
+    traka = ((okvir[3] - okvir[1]) / REDOVA / 2) * 1.2;
     if (logoCrtez) {
       s.utisni(logoCrtez, {
         x: (zona.x0 + zona.x1) / 2,
@@ -87,7 +87,7 @@ export function pokreniHero() {
     }
   }
 
-  /** Otkriveno drvo se širi iza alata kao talas, pa jedan prolaz pokrije pola poda. */
+  /** Otkriveno drvo se širi iza alata kao talas, pa jedan prolaz pokrije trećinu poda. */
   function rasiri(vrijeme) {
     for (const t of trag) {
       const udio = Math.min(1, (vrijeme - t.od) / t.traje);
@@ -108,8 +108,8 @@ export function pokreniHero() {
     } else {
       const meta = vodiMis ? cilj : m.putanja[0];
       const dx = meta[0] - m.x, dy = meta[1] - m.y, d = Math.hypot(dx, dy);
-      // brzina prati širinu poda: brušenje jednog reda traje isto na telefonu i na računaru
-      const brzina = (zona.x1 - zona.x0) / (m.etapa === 'staro' ? 1.35 : 2.6);
+      // hod prati veličinu majstora, a na širem podu je malo brži
+      const brzina = (120 * skala + (zona.x1 - zona.x0) * 0.32) * (m.etapa === 'staro' ? 1 : 0.8);
       const put = Math.min(d, (vodiMis ? Math.max(brzina, 380 * skala) : brzina) * dt);
       m.radi = d > 1.5;
       if (m.radi) {
@@ -121,7 +121,7 @@ export function pokreniHero() {
           trag.push({ x: m.x + (nx - m.x) * udio, y: m.y + (ny - m.y) * udio, od: vrijeme, traje, sloj: m.etapa === 'staro' ? 'staro' : 'sirovo' });
         }
         if (Math.abs(dx) > 4) m.smjer = Math.sign(dx);
-        m.faza += put / (14 * skala);
+        m.faza += put / (11 * skala);
         m.x = nx; m.y = ny;
         if (m.etapa === 'staro' && Math.random() < 0.6) piljevina.dodaj(m.x, m.y, m.smjer);
       } else if (!vodiMis) {
@@ -191,7 +191,7 @@ export function pokreniHero() {
   function mirnaSlika() {
     // bez pokreta: pod je izbrušen, logo se vidi cijeli, a majstor stoji sa strane
     for (const [, y] of m.putanja) {
-      for (let x = zona.x0; x <= zona.x1; x += 9) s.krug('staro', x, y, traka, okvir);
+      for (let x = zona.x0; x < zona.x1 + 9; x += 9) s.krug('staro', Math.min(x, zona.x1), y, traka, okvir);
     }
     [m.x, m.y] = [zona.x0 + 20 * skala, (zona.y0 + zona.y1) / 2];
     m.smjer = -1; m.radi = false;
