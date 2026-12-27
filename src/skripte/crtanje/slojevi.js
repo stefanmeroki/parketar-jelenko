@@ -54,7 +54,7 @@ export class Slojevi {
     // providniji, malo veći otisak pravi mekšu ivicu
     for (const [providnost, d] of [[0.05, sirina * 1.1], [1, sirina]]) {
       ctx.globalAlpha = providnost;
-      for (let i = 1; i <= koraka; i++) {
+      for (let i = 0; i <= koraka; i++) {
         const x = x0 + ((x1 - x0) * i) / koraka, y = y0 + ((y1 - y0) * i) / koraka;
         ctx.fillRect(x - d / 2, y - d / 2, d, d);
       }
@@ -65,21 +65,6 @@ export class Slojevi {
 
   brusi(x0, y0, x1, y1, sirina) { this.#brisi(this.staro, x0, y0, x1, y1, sirina); }
   lakiraj(x0, y0, x1, y1, sirina) { this.#brisi(this.sirovo, x0, y0, x1, y1, sirina); }
-
-  /** Otkrije krug u sloju, ali samo unutar okvira [x0, y0, x1, y1]. */
-  krug(sloj, x, y, r, [x0, y0, x1, y1]) {
-    const ctx = this[sloj].getContext('2d');
-    ctx.save();
-    ctx.setTransform(this.gustina, 0, 0, this.gustina, 0, 0);
-    ctx.beginPath();
-    ctx.rect(x0, y0, x1 - x0, y1 - y0);
-    ctx.clip();
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
 
   ocisti(sloj) {
     const ctx = this[sloj].getContext('2d');
