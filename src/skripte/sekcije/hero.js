@@ -92,15 +92,13 @@ export function pokreniHero() {
     } else {
       const meta = vodiMis ? cilj : m.putanja[0];
       const dx = meta[0] - m.x, dy = meta[1] - m.y, d = Math.hypot(dx, dy);
-      // hod prati veličinu majstora, a na širem podu je malo brži
-      const brzina = (132 * skala + (zona.x1 - zona.x0) * 0.352) * (m.etapa === 'staro' ? 1 : 0.8);
-      const put = Math.min(d, (vodiMis ? Math.max(brzina, 418 * skala) : brzina) * dt);
+      const put = Math.min(d, (vodiMis ? 330 : 175) * Math.max(skala, 0.82) * dt);
       m.radi = d > 1.5;
       if (m.radi) {
         const nx = m.x + (dx / d) * put, ny = m.y + (dy / d) * put;
         s[m.etapa === 'staro' ? 'brusi' : 'lakiraj'](m.x, m.y, nx, ny, sirinaMase);
         if (Math.abs(dx) > 4) m.smjer = Math.sign(dx);
-        m.faza += put / (11 * skala);
+        m.faza += put / (9 * skala);
         m.x = nx; m.y = ny;
         if (m.etapa === 'staro' && Math.random() < 0.6) piljevina.dodaj(m.x, m.y, m.smjer);
       } else if (!vodiMis) {
