@@ -66,6 +66,21 @@ export class Slojevi {
   brusi(x0, y0, x1, y1, sirina) { this.#brisi(this.staro, x0, y0, x1, y1, sirina); }
   lakiraj(x0, y0, x1, y1, sirina) { this.#brisi(this.sirovo, x0, y0, x1, y1, sirina); }
 
+  /** Otkrije krug u sloju, ali samo unutar okvira [x0, y0, x1, y1]. */
+  krug(sloj, x, y, r, [x0, y0, x1, y1]) {
+    const ctx = this[sloj].getContext('2d');
+    ctx.save();
+    ctx.setTransform(this.gustina, 0, 0, this.gustina, 0, 0);
+    ctx.beginPath();
+    ctx.rect(x0, y0, x1 - x0, y1 - y0);
+    ctx.clip();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   ocisti(sloj) {
     const ctx = this[sloj].getContext('2d');
     ctx.setTransform(1, 0, 0, 1, 0, 0);

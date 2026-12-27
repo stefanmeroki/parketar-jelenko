@@ -8,12 +8,13 @@ export const manjePokreta = matchMedia('(prefers-reduced-motion: reduce)');
  * Petlja animacije koja radi samo dok je element na ekranu i kartica otvorena.
  * @param {Element} element
  * @param {(dt:number, vrijeme:number)=>void} korak
+ * @param {number} najduziKadar koliko sekundi najviše prođe u jednom kadru; veće drži tempo na sporom telefonu
  */
-export function petlja(element, korak) {
+export function petlja(element, korak, najduziKadar = 0.05) {
   let id = 0, proslo = 0, vrijeme = 0, vidljivo = false, ukljuceno = false;
   const okvir = (sad) => {
     // prvi kadar može nositi vrijeme starije od početka, pa razlika ne smije ispod nule
-    const dt = izmedju((sad - proslo) / 1000, 0, 0.05);
+    const dt = izmedju((sad - proslo) / 1000, 0, najduziKadar);
     proslo = sad;
     vrijeme += dt;
     korak(dt, vrijeme);
