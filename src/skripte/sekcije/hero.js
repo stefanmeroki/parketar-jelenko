@@ -25,7 +25,7 @@ export function pokreniHero() {
     const gustina = gustinaPlatna(w > 1500 ? 1 : 1.5);
     pod.replaceChildren();
     skala = w < 760 ? 0.72 : izmedju(w / 1250, 0.95, 1.3);
-    sirinaMase = 62 * Math.max(skala, 0.82);
+    sirinaMase = 68 * Math.max(skala, 0.82);
     s = new Slojevi(pod, { w, h, gustina, sirina: w < 760 ? 26 : 38, sjeme: 1977 });
     glumci = document.createElement('canvas');
     glumci.className = 'sloj';
@@ -93,8 +93,8 @@ export function pokreniHero() {
       const meta = vodiMis ? cilj : m.putanja[0];
       const dx = meta[0] - m.x, dy = meta[1] - m.y, d = Math.hypot(dx, dy);
       // hod prati veličinu majstora, a na širem podu je malo brži
-      const brzina = (120 * skala + (zona.x1 - zona.x0) * 0.32) * (m.etapa === 'staro' ? 1 : 0.8);
-      const put = Math.min(d, (vodiMis ? Math.max(brzina, 380 * skala) : brzina) * dt);
+      const brzina = (132 * skala + (zona.x1 - zona.x0) * 0.352) * (m.etapa === 'staro' ? 1 : 0.8);
+      const put = Math.min(d, (vodiMis ? Math.max(brzina, 418 * skala) : brzina) * dt);
       m.radi = d > 1.5;
       if (m.radi) {
         const nx = m.x + (dx / d) * put, ny = m.y + (dy / d) * put;
