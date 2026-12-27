@@ -109,7 +109,7 @@ export function pokreniHero() {
       const meta = vodiMis ? cilj : m.putanja[0];
       const dx = meta[0] - m.x, dy = meta[1] - m.y, d = Math.hypot(dx, dy);
       // brzina prati širinu poda: brušenje jednog reda traje isto na telefonu i na računaru
-      const brzina = (zona.x1 - zona.x0) / (m.etapa === 'staro' ? 1.7 : 2.6);
+      const brzina = (zona.x1 - zona.x0) / (m.etapa === 'staro' ? 1.35 : 2.6);
       const put = Math.min(d, (vodiMis ? Math.max(brzina, 380 * skala) : brzina) * dt);
       m.radi = d > 1.5;
       if (m.radi) {
